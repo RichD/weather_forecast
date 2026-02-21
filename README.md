@@ -19,6 +19,7 @@ within that window are served from cache with a visible indicator.
 * research weather forecast apis - *DONE*
 * research geocoding apis - *DONE*
 * add geocoder gem - *DONE*
+* add AddressService to wrap geocoder search - *DONE*
 
 ### DESIGN QUESTIONS
 

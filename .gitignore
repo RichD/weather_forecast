@@ -32,3 +32,10 @@
 
 # Ignore master key for decrypting credentials and more.
 /config/master.key
+
+# Ignore simplecov artifacts
+/coverage/*
+!/coverage/.keep
+
+# Ignore mac artifacts
+.DS_Store
