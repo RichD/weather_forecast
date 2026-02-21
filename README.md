@@ -14,8 +14,8 @@ within that window are served from cache with a visible indicator.
 
 ## TODO
 
-* add rspec and simplecov
-* add rubocop, why not
+* add rspec and simplecov - *DONE*
+* add rubocop, why not - *DONE*
 * research weather forecast gems
 
 ### DESIGN QUESTIONS
