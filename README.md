@@ -18,6 +18,7 @@ within that window are served from cache with a visible indicator.
 * add rubocop, why not - *DONE*
 * research weather forecast apis - *DONE*
 * research geocoding apis - *DONE*
+* add geocoder gem - *DONE*
 
 ### DESIGN QUESTIONS
 
@@ -25,7 +26,7 @@ within that window are served from cache with a visible indicator.
 Retrieve forecast data for the given address. This should include, at minimum, the current temperature (Bonus points - Retrieve high/low and/or extended forecast)
 
 - Accept an address as input
-  - assume US only?
+  - assume US only? *YES*
   - parse out from text box?
   - allow city and state, or zip input fields?
       - validation rules?
