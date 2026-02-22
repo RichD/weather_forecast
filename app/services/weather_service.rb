@@ -2,14 +2,14 @@
 class WeatherService
   # Returns success hash with a temparature integer representing current temp in Fahrenheit.
   # @param latitude [Float] address latitude
-  # @param longitude [Float] address longitude 
+  # @param longitude [Float] address longitude
   def current(latitude:, longitude:)
     response = api_response(method: :current_weather, latitude:, longitude:)
 
     return response if response.is_a?(Hash) # not a WeatherGovApi object
 
     temperature = celsius_to_fahrenheit(
-      response.data.dig('properties', 'temperature', 'value')
+      response.data.dig("properties", "temperature", "value")
     )
 
     { status: :success, temperature: }
@@ -20,17 +20,17 @@ class WeatherService
   # (day/night pairs). If it is late in the day local time, there might only be
   # a single integer for the current day and last day and will span eight dates.
   # @param latitude [Float] address latitude
-  # @param longitude [Float] address longitude 
+  # @param longitude [Float] address longitude
   def forecast(latitude:, longitude:)
     response = api_response(method: :forecast, latitude:, longitude:)
 
     return response if response.is_a?(Hash) # not a WeatherGovApi object
 
     results =
-      response.data.dig('properties', 'periods').each_with_object({}) do |p, hash|
-        date = Date.parse(p['startTime']).to_s
+      response.data.dig("properties", "periods").each_with_object({}) do |p, hash|
+        date = Date.parse(p["startTime"]).to_s
         hash[date] ||= []
-        hash[date] << p['temperature']
+        hash[date] << p["temperature"]
       end
 
     { status: :success, results: }
@@ -55,7 +55,7 @@ class WeatherService
         "WeatherService #{method} (#{latitude}, #{longitude}):",
         response.to_yaml
       ].join("\n")
-    ) if ENV['DEBUG']
+    ) if ENV["DEBUG"]
 
     response
   # https://github.com/JeffreyMPrice/weather_gov_api/blob/main/lib/weather_gov_api/api_errors.rb
@@ -64,7 +64,7 @@ class WeatherService
       "WeatherService #{method} error (#{latitude}, #{longitude}): #{e.class}: #{e.message}"
     )
 
-    { status: :error, message: 'weather service unavailable' }
+    { status: :error, message: "weather service unavailable" }
   end
 
   def celsius_to_fahrenheit(celsius)

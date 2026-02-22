@@ -1,6 +1,6 @@
 # Service that geocodes a US address string via the Geocoder gem.
 class AddressService
-  PERMITTED_COUNTRY = 'United States'
+  PERMITTED_COUNTRY = "United States"
 
   class << self
     # Returns a hash with coordinates and location metadata on success,
@@ -18,7 +18,7 @@ class AddressService
       result = search.first
 
       # peek at the response json
-      Rails.logger.debug(result.to_yaml) if ENV['DEBUG']
+      Rails.logger.debug(result.to_yaml) if ENV["DEBUG"]
 
       return error_json("#{result.country} forecasts are not supported") unless
         result.country == PERMITTED_COUNTRY
@@ -32,7 +32,7 @@ class AddressService
         "AddressService error [address: #{address}]: #{e.class}: #{e.message}"
       )
 
-      error_json('geocoding service unavailable')
+      error_json("geocoding service unavailable")
     end
 
     private
@@ -47,7 +47,7 @@ class AddressService
       }
     end
 
-    def error_json(message = 'invalid address')
+    def error_json(message = "invalid address")
       { status: :error, message: }
     end
 

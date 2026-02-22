@@ -12,7 +12,7 @@ RSpec.describe WeatherService, type: :service do
 
     before do
       allow(client).to receive(:current_weather).and_return(
-        double( 
+        double(
           data: {
             'properties' => { 'temperature' => { 'value' => 20.0 } }
           }
@@ -66,8 +66,8 @@ RSpec.describe WeatherService, type: :service do
 
     it 'returns temperatures grouped by date' do
       expect(result[:status]).to eq(:success)
-      expect(result[:results]['2026-02-22']).to eq([62, 55])
-      expect(result[:results]['2026-02-23']).to eq([65])
+      expect(result[:results]['2026-02-22']).to eq([ 62, 55 ])
+      expect(result[:results]['2026-02-23']).to eq([ 65 ])
     end
 
     context 'when the api returns an error' do

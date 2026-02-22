@@ -113,7 +113,7 @@ RSpec.describe AddressService, type: :service do
     context 'service timeout' do
       before do
         allow(Geocoder).to receive(:search).and_raise(Geocoder::LookupTimeout)
-      end 
+      end
 
       let(:address) { 'Address' }
 
@@ -126,7 +126,7 @@ RSpec.describe AddressService, type: :service do
     context 'non-timeout error' do
       before do
         allow(Geocoder).to receive(:search).and_raise(Geocoder::Error)
-      end 
+      end
 
       let(:address) { 'Address' }
 
