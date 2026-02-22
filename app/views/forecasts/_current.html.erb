@@ -1,4 +1,10 @@
-<div class="border border-secondary rounded p-3 mt-4 w-25 mx-auto text-center">
-  <h6>Current Temperature<h6>
-  <h4><%= current[:temperature] %>&deg;F<h4>
-</div>
+<%= content_tag :div, class: "border border-secondary rounded p-3 mt-4 w-25 mx-auto text-center" do %>
+  <%= content_tag :h6, "Current Temperature" %>
+  <% if current[:status] == :error %>
+    <%= content_tag :div, current[:message], class: "alert alert-danger" %>
+  <% else %>
+    <%= content_tag :h4 do %>
+      <%= current[:temperature] %>&deg;F
+    <% end %>
+  <% end %>
+<% end %>

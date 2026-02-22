@@ -1,8 +1,14 @@
-<table class="table table-striped mt-4">
-  <% forecast[:results].each do |date, temps| %>
-    <tr>
-      <td><%= date %></td>
-      <td><%= temps.join(' / ') %>&deg;F</td>
-    </tr>
+<% if forecast[:status] == :error %>
+  <%= content_tag :div, forecast[:message], class: "alert alert-danger mt-4" %>
+<% else %>
+  <%= content_tag :table, class: "table table-striped mt-4" do %>
+    <% forecast[:results].each do |date, temps| %>
+      <%= content_tag :tr do %>
+        <%= content_tag :td, date %>
+        <%= content_tag :td do %>
+          <%= temps.join(' / ') %>&deg;F
+        <% end %>
+      <% end %>
+    <% end %>
   <% end %>
-</table>
+<% end %>

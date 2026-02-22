@@ -15,7 +15,10 @@ class ForecastsController < ApplicationController
 
     @address = AddressService.call(params[:address])
 
-    render :index, alert: @address[:message] if @address[:status] == :error
+    if @address[:status] == :error
+      flash.now[:alert] = @address[:message]
+      render :index
+    end
   end
 
   def set_current
