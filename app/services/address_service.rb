@@ -1,11 +1,11 @@
 # Service that geocodes a US address string via the Geocoder gem.
-# Returns a hash with coordinates and location metadata on success,
-# or an error hash with a message on invalid address, non-US address,
-# or service failure.
 class AddressService
   PERMITTED_COUNTRY = 'United States'
 
   class << self
+    # Returns a hash with coordinates and location metadata on success,
+    # or an error hash with a message on invalid address, non-US address,
+    # or service failure.
     # @param address [String] city, "city, state", zip code, full address
     def call(address)
       return error_json if address.blank?
@@ -28,7 +28,10 @@ class AddressService
     # https://github.com/alexreisner/geocoder/blob/master/lib/geocoder/exceptions.rb
     # most errors inherit from Geocoder::Error which inherits from StandardError
     rescue Geocoder::LookupTimeout, Geocoder::Error => e
-      Rails.logger.error("AddressService error: #{e.class}: #{e.message}")
+      Rails.logger.error(
+        "AddressService error [address: #{address}]: #{e.class}: #{e.message}"
+      )
+
       error_json('geocoding service unavailable')
     end
 

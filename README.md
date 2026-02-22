@@ -21,7 +21,7 @@ within that window are served from cache with a visible indicator.
 * add geocoder gem - *DONE*
 * add AddressService to wrap geocoder search - *DONE*
 * add weather_gov_api gem and rake task to test calls - *DONE*
-* add WeatherService to wrap the weather_gov_api calls
+* add WeatherService to wrap the weather_gov_api calls - *DONE*
 
 ### DESIGN QUESTIONS
 
