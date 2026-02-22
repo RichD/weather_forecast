@@ -6,5 +6,8 @@
     <%= content_tag :h4 do %>
       <%= current[:temperature] %>&deg;F
     <% end %>
+    <% if cached %>
+      <%= content_tag :span, "cached", class: "badge text-muted" %>
+     <% end %>
   <% end %>
 <% end %>

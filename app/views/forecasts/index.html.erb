@@ -7,6 +7,8 @@
     <%= submit_tag 'Lookup', class: "btn btn-primary btn-sm" %>
   <% end %>
  
-  <%= render 'current', current: @current if @current %> 
-  <%= render 'forecast', forecast: @forecast if @forecast %> 
+  <%= render 'current',
+             current: @current, cached: @cached_current if @current %> 
+  <%= render 'forecast',
+             forecast: @forecast, cached: @cached_forecast if @forecast %> 
 </div>

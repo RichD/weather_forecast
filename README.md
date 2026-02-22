@@ -23,6 +23,7 @@ within that window are served from cache with a visible indicator.
 * add weather_gov_api gem and rake task to test calls - *DONE*
 * add WeatherService to wrap the weather_gov_api calls - *DONE*
 * add Forecasts controller with an index - *DONE*
+* add caching to Forecasts controller - *DONE*
 
 ### DESIGN QUESTIONS
 

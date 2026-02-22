@@ -1,6 +1,9 @@
 <% if forecast[:status] == :error %>
   <%= content_tag :div, forecast[:message], class: "alert alert-danger mt-4" %>
 <% else %>
+  <% if cached %>
+    <%= content_tag :span, "forecast cached", class: "badge text-muted mt-4" %>
+  <% end %>
   <%= content_tag :table, class: "table table-striped mt-4" do %>
     <% forecast[:results].each do |date, temps| %>
       <%= content_tag :tr do %>

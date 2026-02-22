@@ -30,13 +30,38 @@ RSpec.describe "Forecasts", type: :request do
 
         allow(weather_service).to receive(:forecast).and_return({
           status: :success,
-          results: { "2026-02-22" => [62, 55] }
+          results: { "2026-02-22" => [ 62, 55 ] }
         })
       end
 
       it "returns http success" do
         get "/", params: { address: "90505" }
         expect(response).to have_http_status(:success)
+      end
+
+      context "when result is cached by zip code" do
+        before do
+          allow(Rails.cache)
+            .to receive(:read)
+            .with("current_90505")
+            .and_return({ status: :success, temperature: 68.0 }.to_json)
+
+          allow(Rails.cache)
+            .to receive(:read)
+            .with("forecast_90505")
+            .and_return({ status: :success, results: { "2026-02-22" => [ 62, 55 ] } }.to_json)
+        end
+
+        it "does not call the weather service" do
+          expect(weather_service).not_to receive(:current)
+          expect(weather_service).not_to receive(:forecast)
+          get "/", params: { address: "90505" }
+        end
+
+        it "returns http success" do
+          get "/", params: { address: "90505" }
+          expect(response).to have_http_status(:success)
+        end
       end
     end
 
