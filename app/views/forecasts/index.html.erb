@@ -1,0 +1,12 @@
+<div class="container mt-4 text-center">
+  <h3>Weather Forecast</h3>
+  <br />
+  <%= form_with method: :get do |f| %>
+    <%= label_tag :address %>
+    <%= text_field_tag :address, params[:address], size: 40 %>
+    <%= submit_tag 'Lookup', class: "btn btn-primary btn-sm" %>
+  <% end %>
+ 
+  <%= render 'current', current: @current if @current %> 
+  <%= render 'forecast', forecast: @forecast if @forecast %> 
+</div>

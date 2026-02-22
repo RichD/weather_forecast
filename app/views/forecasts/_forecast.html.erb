@@ -1,0 +1,8 @@
+<table class="table table-striped mt-4">
+  <% forecast[:results].each do |date, temps| %>
+    <tr>
+      <td><%= date %></td>
+      <td><%= temps.join(' / ') %>&deg;F</td>
+    </tr>
+  <% end %>
+</table>
