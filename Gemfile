@@ -63,7 +63,7 @@ group :development, :test do
   gem "rubocop-rails-omakase", require: false
 
   # Behavior-driven development testing framework for Rails. [https://github.com/rspec/rspec-rails]
-  gem "rspec-rails", "~> 6.1"
+  gem "rspec-rails", "~> 8.0"
 
   # RuboCop rules for RSpec tests. [https://github.com/rubocop/rubocop-rspec]
   gem "rubocop-rspec", require: false
